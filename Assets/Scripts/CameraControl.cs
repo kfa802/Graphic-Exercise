@@ -22,13 +22,8 @@ public class CameraControl : MonoBehaviour
 
     void Update()
     {
-        Vector3 cubeCenter =
-            createGrid.grid[0].localPosition
-            + new Vector3(
-                createGrid.gridResolution / 2f,
-                createGrid.gridResolution / 2f,
-                createGrid.gridResolution / 2f
-            );
+// The grid is built around (0,0,0) in GetCoordinates
+Vector3 cubeCenter = Vector3.zero;
 
 
         Camera.main.transform.LookAt(cubeCenter);

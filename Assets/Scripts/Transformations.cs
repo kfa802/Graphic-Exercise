@@ -8,8 +8,12 @@ public class Transformations : MonoBehaviour
 
     Vector3 startScale;
 
-    // Random starting positions for the distortion
+    // Random starting positions for the distortion and colours
     float[] randomOffsets;
+
+    // Cached renderers and one shared property block for the colours
+    MeshRenderer[] renderers;
+    MaterialPropertyBlock block;
 
 
     [Header("Movement Controls")]
@@ -53,6 +57,16 @@ public class Transformations : MonoBehaviour
         {
             randomOffsets[i] = Random.Range(0f, randomStartRange);
         }
+
+        // Look up each cube's renderer once, instead of every frame
+        renderers = new MeshRenderer[createGrid.grid.Length];
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            renderers[i] = createGrid.grid[i].GetComponent<MeshRenderer>();
+        }
+
+        block = new MaterialPropertyBlock();
     }
 
 
@@ -85,6 +99,7 @@ public class Transformations : MonoBehaviour
                     // COS SCALING
                     // -----------------------------
 
+                    // + scaleOffset keeps the scale above zero
                     float scale = Mathf.Cos(
                         Time.time * scaleFrequency
                         + randomOffsets[i]
@@ -98,16 +113,8 @@ public class Transformations : MonoBehaviour
                     // DIFFERENT ROTATION DIRECTIONS
                     // -----------------------------
 
-                    float direction;
-
-                    if (i % 2 == 0)
-                    {
-                        direction = 1f;
-                    }
-                    else
-                    {
-                        direction = -1f;
-                    }
+                    // Every other cube spins the opposite way
+                    float direction = (i % 2 == 0) ? 1f : -1f;
 
                     cube.Rotate(
                         Vector3.forward
@@ -118,32 +125,37 @@ public class Transformations : MonoBehaviour
 
 
                     // -----------------------------
-                    // RANDOM COLOR EVERY FRAME
+                    // SMOOTH SHIFTING COLOUR
                     // -----------------------------
 
-                    float red = Random.Range(0f, 1f);
-                    float green = Random.Range(0f, 1f);
-                    float blue = Random.Range(0f, 1f);
+                    // Each cube cycles through the rainbow,
+                    // starting at its own random point
+                    float hue = Mathf.Repeat(
+                        Time.time * colorSpeed * 0.1f
+                        + randomOffsets[i] / randomStartRange,
+                        1f
+                    );
 
-                    cube.GetComponent<MeshRenderer>().material.color =
-                        new Color(red, green, blue);
+                    // Sets the colour per cube without copying the material
+                    block.SetColor("_BaseColor", Color.HSVToRGB(hue, 0.8f, 1f));
+                    renderers[i].SetPropertyBlock(block);
 
 
                     // -----------------------------
                     // TOP TO BOTTOM DISTORTION
                     // -----------------------------
 
+                    // A wave travels down through the rows (y),
+                    // each cube starting at a random point
                     float wave = Mathf.Sin(
                         Time.time * distortionSpeed
                         - y * 0.7f
                         + randomOffsets[i]
                     );
 
-                    float distortion =
-                        wave * distortionAmount;
+                    float distortion = wave * distortionAmount;
 
-
-                    // Move the cube randomly on X and Z
+                    // Move the cube on X and Z
                     cube.localPosition += new Vector3(
                         distortion,
                         0f,
