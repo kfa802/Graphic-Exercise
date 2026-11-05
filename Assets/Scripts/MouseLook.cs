@@ -3,7 +3,7 @@ using UnityEngine;
 public class MouseLook : MonoBehaviour
 {
     public float sensitivity = 2f;
-    public float deadEyeSensitivity = 0.5f;  // how fast you can turn during Dead Eye (0-1)
+    public float deadEyeSensitivity = 0.25f; // how fast you can turn during Dead Eye (0-1)
     public float maxAngle = 30f;             // how far you can look away from the start view
 
     float yaw, pitch;
