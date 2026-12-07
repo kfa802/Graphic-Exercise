@@ -142,11 +142,13 @@ public class Transformations : MonoBehaviour
 
 
                     // -----------------------------
-                    // TOP TO BOTTOM DISTORTION
+                    // SIDEWAYS DISTORTION
                     // -----------------------------
 
-                    // A wave travels down through the rows (y),
-                    // each cube starting at a random point
+                    // A Sin wave slides each cube on X and Z.
+                    // The phase shifts with the row (y), so rows
+                    // are out of step, and each cube also starts
+                    // at its own random point
                     float wave = Mathf.Sin(
                         Time.time * distortionSpeed
                         - y * 0.7f

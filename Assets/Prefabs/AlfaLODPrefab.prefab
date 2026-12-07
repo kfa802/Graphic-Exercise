@@ -50,8 +50,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 34dcd00f210d8494093251454b9f7753, type: 3}
       propertyPath: m_Name
-      value: AlfaLOD
+      value: AlfaLODPrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 4942805236059404446, guid: 34dcd00f210d8494093251454b9f7753, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f8819c70eddfd044f89b7616197d3dd9, type: 2}
+    - target: {fileID: 5292492145379895199, guid: 34dcd00f210d8494093251454b9f7753, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b7f2464bb3603b146bf9d25a1a33afd6, type: 2}
+    - target: {fileID: 7170418935902660638, guid: 34dcd00f210d8494093251454b9f7753, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b2599cef90a438048a8751ca316bf87d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -497,16 +497,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Transformations
   moveFrequency: 2
-  moveAmplitude: 5
+  moveAmplitude: 2
   moveOffset: 0
   scaleFrequency: 2
-  scaleAmplitude: 5
-  scaleOffset: 0
-  rotationSpeed: 1
+  scaleAmplitude: 0.6
+  scaleOffset: 1.2
+  rotationSpeed: 45
   colorSpeed: 2
   distortionSpeed: 2
   distortionAmount: 1
-  randomStartRange: 10
+  randomStartRange: 2
 --- !u!114 &1621324101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -520,7 +520,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraControl
   distance: 15
-  orbitSpeed: 2
+  orbitSpeed: 15
 --- !u!114 &1621324102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -544,7 +544,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1621324097}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6367b8a15576321459426b92d3843305, type: 3}
   m_Name: 
